@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santiago Rodríguez — Ingeniero en Multimedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #F1F2F4;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F4F5F7;
+    --color-text: #17181C;
+    --color-text-secondary: #6B7280;
+    --color-accent: #CCFF00;
+    --color-accent-text: #17181C;
+    --radius-xl: 32px;
+    --radius-lg: 20px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+    --shadow-soft: 0 8px 24px rgba(17, 17, 17, 0.06);
+    --shadow-md: 0 16px 36px rgba(17, 17, 17, 0.10);
+    --sidebar-width: 280px;
+    --sidebar-width-lg: 320px;
+    --gap: 20px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  .page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-height: 100dvh;
+    padding: var(--gap);
+    transition: filter .3s ease;
+  }
+
+  body.modal-open .page {
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+    transition: width .35s ease, height .35s ease, min-height .35s ease,
+      margin .35s ease, padding .35s ease, opacity .35s ease;
+  }
+
+  .avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: var(--color-surface-alt);
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: .01em;
+  }
+
+  .subtitle {
+    margin: -12px 0 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .desc-label {
+    width: 100%;
+    text-align: left;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin: 4px 0 0;
+  }
+
+  .desc-text {
+    width: 100%;
+    text-align: left;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .menu-box {
+    width: 100%;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+
+  .menu-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-text-secondary);
+    margin: 0 0 12px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .menu-grid .tool {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .menu-grid .tool svg {
+    width: 45%;
+    height: 45%;
+  }
+
+  .menu-grid .tool.tool--brand {
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .menu-grid .tool.tool--brand svg {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  /* ---------- Contacto ---------- */
+  .contact-box {
+    margin-top: auto;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .contact-label {
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .contact-value {
+    font-size: 10px;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.contact-value:hover,
+  a.contact-value:focus-visible {
+    text-decoration: underline;
+  }
+
+  /* ---------- Botón de colapsar sidebar ---------- */
+  /* En móvil el botón vive en el flujo normal (no fixed), justo
+     pegado al borde inferior del contenedor del sidebar, para que
+     se desplace con el scroll igual que en la versión lofi. Un
+     margin-top negativo lo monta a caballo sobre ese borde. */
+  .toggle-btn {
+    display: flex;
+    position: relative;
+    align-self: center;
+    margin-top: calc((var(--gap) + 20px) * -1);
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 0;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow .2s ease;
+    z-index: 20;
+  }
+
+  .toggle-btn:hover {
+    box-shadow: 0 18px 40px rgba(17, 17, 17, 0.16);
+  }
+
+  .toggle-btn:active {
+    transform: scale(0.94);
+  }
+
+  .toggle-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .toggle-btn .icon {
+    display: flex;
+    transition: transform .35s ease;
+    transform: rotate(90deg);
+  }
+
+  .page.collapsed .toggle-btn .icon {
+    transform: rotate(270deg);
+  }
+
+  .page.collapsed .sidebar {
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+  }
+
+  /* ---------- Main content ---------- */
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-width: 0;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .section-title {
+    align-self: center;
+    background: var(--color-surface);
+    border-radius: var(--radius-pill);
+    padding: 12px 28px;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  /* ---------- Carrusel ---------- */
+  .carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .carousel-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .carousel-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform .4s ease;
+  }
+
+  .video-card {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 12px 12px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+
+  .video-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .video-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: linear-gradient(135deg, #E4E6EA, #CFD2D8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: inline-size;
+  }
+
+  .video-thumb-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .video-thumb.is-playable {
+    cursor: pointer;
+  }
+
+  .play-btn {
+    position: relative;
+    z-index: 1;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+
+  .play-btn svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-accent-text);
+  }
+
+  .thumb-duration {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(17, 17, 17, 0.65);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+  }
+
+  .thumb-duration svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .expand-btn {
+    position: absolute;
+    top: clamp(6px, 4cqw, 10px);
+    right: clamp(6px, 4cqw, 10px);
+    width: clamp(20px, 11cqw, 30px);
+    height: clamp(20px, 11cqw, 30px);
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: box-shadow .2s ease, transform .15s ease;
+  }
+
+  .expand-btn svg {
+    width: 55%;
+    height: 55%;
+  }
+
+  .expand-btn:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .expand-btn:active {
+    transform: scale(0.92);
+  }
+
+  .expand-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .video-body {
+    padding: 0 6px;
+  }
+
+  .video-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .video-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .verified-badge {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .verified-badge svg {
+    width: 9px;
+    height: 9px;
+    color: var(--color-accent-text);
+  }
+
+  .video-sub {
+    margin: 4px 0 10px;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  .video-tag {
+    display: inline-block;
+    background: var(--color-surface-alt);
+    color: var(--color-text-secondary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+  }
+
+  .carousel-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow .2s ease;
+  }
+
+  .carousel-btn:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .carousel-btn:active {
+    transform: scale(0.94);
+  }
+
+  .carousel-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 10px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: #D7D9DE;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+
+  .dot.is-active {
+    background: var(--color-accent);
+    transform: scale(1.2);
+  }
+
+  /* ---------- Modal de proyecto ---------- */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.45);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-overlay.is-open {
+    display: flex;
+  }
+
+  .modal-card {
+    position: relative;
+    width: 80%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+
+  .modal-overlay.is-open .modal-card {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .modal-close:hover {
+    background: #E7E8EC;
+  }
+
+  .modal-close:active {
+    transform: scale(0.94);
+  }
+
+  .modal-close:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .modal-video {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #E4E6EA, #CFD2D8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-title {
+    margin: 0;
+    padding-right: 40px;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .modal-tag {
+    align-self: flex-start;
+  }
+
+  .modal-tag:empty,
+  .modal-desc:empty {
+    display: none;
+  }
+
+  .modal-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    border-radius: inherit;
+  }
+
+  .modal-video {
+    overflow: hidden;
+  }
+
+  .modal-video--vertical {
+    aspect-ratio: 9 / 16;
+    height: min(62vh, 640px);
+    width: auto;
+    align-self: center;
+    max-width: 100%;
+  }
+
+  .modal-desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- Tablet (>=768px): layout en fila ---------- */
+  @media (min-width: 768px) {
+    .page {
+      flex-direction: row;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      min-height: calc(100dvh - (var(--gap) * 2));
+    }
+
+    .toggle-btn {
+      position: fixed;
+      top: 50%;
+      left: calc(var(--gap) + var(--sidebar-width));
+      margin-top: 0;
+      transform: translate(-50%, -50%);
+      transition: top .35s ease, left .35s ease, box-shadow .2s ease;
+    }
+    .toggle-btn:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+    .toggle-btn .icon {
+      transform: rotate(0deg);
+    }
+    .page.collapsed .toggle-btn .icon {
+      transform: rotate(180deg);
+    }
+
+    .page.collapsed .sidebar {
+      width: 0;
+      height: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .page.collapsed .toggle-btn {
+      left: var(--gap);
+    }
+
+    .video-card {
+      flex: 0 0 calc((100% - 20px) / 2);
+    }
+
+    /* El ancho de .content se calcula como si el sidebar estuviera
+       siempre abierto, para que colapsarlo no ensanche las tarjetas
+       (y por lo tanto no alargue el alto/scroll de la página). */
+    .content {
+      max-width: calc(100% - var(--sidebar-width) - var(--gap));
+      margin: 0 auto;
+    }
+  }
+
+  /* ---------- Desktop (>=1200px) ---------- */
+  @media (min-width: 1200px) {
+    .sidebar {
+      width: var(--sidebar-width-lg);
+    }
+    .toggle-btn {
+      left: calc(var(--gap) + var(--sidebar-width-lg));
+    }
+    .page.collapsed .toggle-btn {
+      left: var(--gap);
+    }
+    .content {
+      max-width: min(1400px, calc(100% - var(--sidebar-width-lg) - var(--gap)));
+      margin: 0 auto;
+    }
+    .video-card {
+      flex: 0 0 calc((100% - 40px) / 3);
+    }
+  }
+
+  /* ---------- Móvil (<768px): grid de herramientas en 3x3 ---------- */
+  @media (max-width: 767.98px) {
+    .menu-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <div class="avatar"><img src="https://raw.githubusercontent.com/Santiagozm16/portafolio/main/imagenes/Imagen-Perfil-500x500.jpg" alt="Santiago Rodríguez"></div>
+      <p class="name">Santiago Rodríguez</p>
+      <p class="subtitle">Ingeniero en Multimedia</p>
+
+      <p class="desc-label">Descripción</p>
+      <p class="desc-text">Ingeniero en Multimedia con experiencia en diseño audiovisual, desarrollo interactivo y producción de contenido digital. Disfruta combinar creatividad y tecnología para construir experiencias visuales claras, funcionales y con identidad propia.</p>
+
+      <div class="menu-box">
+        <p class="menu-title">Herramientas</p>
+        <div class="menu-grid">
+          <div class="tool tool--brand" aria-label="After Effects"><svg viewBox="0 0 512.123 512.123" xmlns="http://www.w3.org/2000/svg"><g><g id="Layer_2_4_"><g id="Surfaces_5_"><g id="Video_Audio_Surface_2_"><g id="Outline_no_shadow_5_"><path d="m90.688 6.402h330.746c50.086 0 90.689 40.603 90.689 90.688v317.943c0 50.086-40.603 90.689-90.689 90.689h-330.746c-50.085-.001-90.688-40.603-90.688-90.689v-317.943c0-50.086 40.603-90.688 90.688-90.688z" fill="#00005b"/></g></g></g><g id="Outlined_Mnemonics_Logos_4_"><g id="Ae" fill="#99f"><path d="m205.735 305.14h-79.361l-16.146 50.254c-.453 1.887-2.184 3.185-4.123 3.092h-40.195c-2.292 0-3.094-1.26-2.405-3.779l68.71-197.067c.687-2.061 1.374-4.076 2.061-6.712.9-4.583 1.36-9.242 1.374-13.913-.165-1.163.643-2.24 1.806-2.405.199-.028.4-.028.599 0h54.625c1.599 0 2.516.573 2.749 1.718l77.985 218.722c.687 2.292 0 3.438-2.061 3.436h-44.662c-1.587.176-3.058-.853-3.435-2.405zm-39.853-131.353h-.344l-26.796 88.979h54.281z"/><path d="m399.842 285.58h-67.679c.829 6.696 3.053 13.145 6.528 18.928 3.842 5.727 9.275 10.205 15.631 12.883 8.614 3.727 17.93 5.553 27.313 5.353 7.444-.143 14.861-.957 22.159-2.433 6.527-.881 12.924-2.549 19.052-4.966 1.143-.912 1.718-.343 1.718 1.718v32.637c.057.889-.121 1.778-.516 2.577-.393.625-.922 1.153-1.546 1.546-6.796 3.01-13.949 5.141-21.284 6.341-9.965 1.872-20.094 2.735-30.232 2.577-16.265 0-29.893-2.519-40.883-7.558-10.389-4.577-19.565-11.518-26.796-20.269-6.755-8.246-11.779-17.769-14.773-27.999-2.965-10.098-4.469-20.568-4.466-31.091-.032-11.491 1.766-22.914 5.325-33.839 3.428-10.658 8.849-20.567 15.975-29.202 15.704-19.028 37.317-26.958 61.495-26.958 20.835 0 42.207 6.9 55.655 23.522 5.628 7.263 9.931 15.462 12.711 24.22 2.707 8.44 4.097 17.246 4.123 26.11 0 5.04-.172 9.621-.516 13.742-.343 4.122-.629 7.1-.858 8.932-.185 1.568-1.514 2.749-3.092 2.749-1.374 0-3.722.172-7.042.515-3.323.343-7.445.572-12.367.687-4.932.116-10.138-.722-15.635-.722zm-67.679-31.297h45.005c5.497 0 9.562-.057 12.196-.172 1.762-.176 3.464-.74 4.983-1.651v-2.062c-.069-2.687-.532-5.349-1.374-7.901-3.81-12.047-15.201-20.063-27.827-19.582-11.814-.714-22.933 5.62-28.343 16.146-2.356 4.792-3.922 9.932-4.64 15.222z"/></g></g></g></g></svg></div>
+          <div class="tool tool--brand" aria-label="Premiere Pro"><svg viewBox="0 0 512.013 512.013" xmlns="http://www.w3.org/2000/svg"><g id="Layer_2_3_"><g id="Surfaces_3_"><g id="Video_Audio_Surface"><g id="Outline_no_shadow_3_"><path d="m90.669 6.4h330.675c50.135 0 90.669 40.534 90.669 90.669v317.875c0 50.135-40.534 90.669-90.669 90.669h-330.675c-50.135 0-90.669-40.535-90.669-90.669v-317.875c0-50.135 40.534-90.669 90.669-90.669z" fill="#00005b"/></g></g></g><g id="Outlined_Mnemonics_Logos_3_"><g id="Pr" fill="#99f"><path d="m189.872 133.337c17.493 0 32 2.133 43.947 6.613 20.062 7.523 36.561 21.389 44.162 41.815 3.2 8.96 4.907 18.134 4.907 27.734 0 31.455-16.596 60.188-47.148 71.469-14.507 5.333-30.507 7.253-48.001 7.253-5.12 0-8.534 0-10.667-.213s-5.12-.213-9.173-.213v68.482c.213 1.493-.853 2.773-2.347 2.987-.213 0-.427 0-.853 0h-40.534c-1.707 0-2.56-.853-2.56-2.773v-219.528c0-1.493.64-2.347 2.133-2.347 3.627 0 7.04 0 11.947-.213zm-21.761 42.454v71.682c2.987.213 5.76.427 8.32.427h11.307c8.32 0 16.64-1.28 24.533-3.84 15.278-4.955 24.108-17.385 24.108-33.28 0-13.313-7.037-26.292-19.84-31.148-7.893-3.2-16.427-4.48-25.174-4.267-5.547 0-10.454 0-14.507.213-4.267-.214-7.254 0-8.747.213z"/><path d="m312.755 188.165h37.334c2.133 0 3.84 1.493 4.48 3.413.64 1.707 1.067 3.413 1.28 5.333.427 2.133.853 4.48 1.067 6.613.213 2.347.427 4.907.427 7.68 6.4-7.467 14.08-13.654 22.827-18.347 9.814-5.547 21.121-8.32 32.428-8.32 1.493-.213 2.773.853 2.987 2.347v.853 41.601c0 1.707-1.067 2.347-3.413 2.347-7.68-.213-15.574.427-23.041 2.133-6.187 1.28-12.16 3.2-17.921 5.76-4.053 1.92-7.893 4.48-10.88 7.893v108.803c0 2.133-.853 2.987-2.773 2.987h-42.028c-1.707.213-3.2-.853-3.413-2.56 0-.213 0-.64 0-.853v-118.19c0-5.12 0-10.454-.213-16-.213-5.547-.213-11.094-.427-16.64 0-4.907-.427-9.6-.853-14.507-.213-1.067.427-2.133 1.493-2.347-.001-.213.425-.213.639.001z"/></g></g></g></svg></div>
+          <div class="tool tool--brand" aria-label="Illustrator"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g><path d="m90.667 6.4h330.667c50.133 0 90.666 40.533 90.666 90.667v317.867c0 50.133-40.533 90.667-90.667 90.667h-330.666c-50.134-.001-90.667-40.534-90.667-90.668v-317.866c0-50.134 40.533-90.667 90.667-90.667z" fill="#390000"/><g fill="#ff9a00"><path d="m248.107 305.92h-79.36l-16.213 50.133c-.427 1.92-2.133 3.2-4.053 2.987h-40.107c-2.347 0-2.987-1.28-2.347-3.84l68.693-197.76c.64-2.133 1.28-4.48 2.133-7.04.853-4.48 1.28-9.173 1.28-13.867-.213-1.067.64-2.133 1.707-2.347h.64 54.613c1.707 0 2.56.64 2.773 1.707l77.867 219.733c.64 2.347 0 3.413-2.133 3.413h-44.587c-1.493.213-2.987-.853-3.413-2.347zm-66.987-43.307h54.187l-27.307-88.96z"/><path d="m362.24 170.667c-7.04.213-13.867-2.56-18.987-7.467-4.907-5.333-7.467-12.373-7.253-19.627-.213-7.253 2.56-14.08 7.68-18.987s11.947-7.467 18.987-7.467c8.32 0 14.72 2.56 19.413 7.467 4.693 5.12 7.253 11.947 7.04 18.987.213 7.253-2.347 14.293-7.467 19.627-4.906 5.12-12.16 7.893-19.413 7.467z"/><path d="m338.347 355.84v-164.267c0-2.133.853-2.987 2.773-2.987h42.24c1.92 0 2.773 1.067 2.773 2.987v164.267c0 2.347-.853 3.413-2.773 3.413h-41.813c-2.134 0-3.2-1.28-3.2-3.413z"/></g></g></svg></div>
+          <div class="tool tool--brand" aria-label="Photoshop"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g><path d="m90.667 6.4h330.667c50.133 0 90.666 40.533 90.666 90.667v317.867c0 50.133-40.533 90.667-90.667 90.667h-330.666c-50.134-.001-90.667-40.534-90.667-90.668v-317.866c0-50.134 40.533-90.667 90.667-90.667z" fill="#001834"/><g fill="#00a9ff"><path d="m115.2 356.48v-219.52c0-1.493.64-2.347 2.133-2.347 3.627 0 7.04 0 11.947-.213 5.12-.213 10.453-.213 16.213-.427s11.947-.213 18.56-.427c6.613-.213 13.013-.213 19.413-.213 17.493 0 32 2.133 43.947 6.613 10.667 3.627 20.48 9.6 28.587 17.493 6.827 6.827 12.16 15.147 15.573 24.32 3.2 8.96 4.907 18.133 4.907 27.733 0 18.347-4.267 33.493-12.8 45.44s-20.48 20.907-34.347 26.027c-14.507 5.333-30.507 7.253-48 7.253-5.12 0-8.533 0-10.667-.213-2.133-.213-5.12-.213-9.173-.213v68.48c.213 1.493-.853 2.773-2.347 2.987-.213 0-.427 0-.853 0h-40.533c-1.707 0-2.56-.853-2.56-2.773zm46.507-180.693v71.68c2.987.213 5.76.427 8.32.427h11.307c14.731 0 31.744-3.462 42.026-15.146 8.849-10.056 8.874-29.998 1.707-40.96-8.508-13.013-25.522-16.783-40.107-16.427-5.547 0-10.453 0-14.507.213-4.266-.214-7.253-.001-8.746.213z"/><path d="m409.6 234.453c-6.4-3.413-13.227-5.76-20.48-7.253-7.893-1.707-15.787-2.773-23.893-2.773-4.267-.213-8.747.427-12.8 1.493-2.773.64-5.12 2.133-6.613 4.267-1.067 1.707-1.707 3.84-1.707 5.76s.853 3.84 2.133 5.547c1.92 2.347 4.48 4.267 7.253 5.76 4.907 2.56 10.027 4.907 15.147 7.04 11.52 3.84 22.613 9.173 32.853 15.573 7.04 4.48 12.8 10.453 16.853 17.707 3.413 6.827 5.12 14.293 4.907 21.973.213 10.027-2.773 20.053-8.32 28.373-5.973 8.533-14.293 15.147-23.893 18.987-10.453 4.48-23.253 6.827-38.613 6.827-9.813 0-19.413-.853-29.013-2.773-7.467-1.28-14.933-3.627-21.76-6.827-1.493-.853-2.56-2.347-2.347-4.053v-37.12c0-.64.213-1.493.853-1.92s1.28-.213 1.92.213c8.32 4.907 17.067 8.32 26.453 10.453 8.107 2.133 16.64 3.2 25.173 3.2 8.107 0 13.867-1.067 17.707-2.987 3.413-1.493 5.76-5.12 5.76-8.96 0-2.987-1.707-5.76-5.12-8.533s-10.453-5.973-20.907-10.027c-10.88-3.84-20.907-8.96-30.293-15.36-6.613-4.693-12.16-10.88-16.213-18.133-3.413-6.827-5.12-14.293-4.907-21.76 0-9.173 2.56-17.92 7.253-25.813 5.333-8.533 13.227-15.36 22.4-19.627 10.027-5.12 22.613-7.467 37.76-7.467 8.747 0 17.707.64 26.453 1.92 6.4.853 12.587 2.56 18.347 4.907.853.213 1.707 1.067 2.133 1.92.213.853.427 1.707.427 2.56v34.773c0 .853-.427 1.707-1.067 2.133-1.919.427-2.986.427-3.839 0z"/></g></g></svg></div>
+          <div class="tool tool--brand" aria-label="Autodesk Maya"><svg viewBox="0 0 422.01 448.12" xmlns="http://www.w3.org/2000/svg"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#36687f;}.cls-3{fill:#7fc5de;}.cls-4{fill:#39a5cc;}</style></defs><g id="Capa_1-2"><path class="cls-1" d="M139.34,70.24c18.3,0,36.58.18,54.85-.12,12.13,46.75,23.59,93.68,35.42,140.5,12.22-46.87,24.38-93.78,37.22-140.5,17.45.27,34.93.18,52.37.06.34,58.33.18,116.69.06,175.02-13.72-.24-27.44-.09-41.19-.15-.09-37.58.06-75.14-.03-112.69-9.6,37.58-19.1,75.26-29.3,112.69-13.75-.15-27.53.43-41.28-.37-9.84-39.05-20.32-77.95-30.68-116.88.49,39.05.21,78.13.21,117.18-12.59.12-25.15.12-37.71,0,.18-58.24.03-116.51.06-174.75"/><path class="cls-1" d="M164.27,345.7c7.36.06,14.73.09,22.12.12,6.63,22.12,13.35,44.21,19.92,66.34-5.71-.03-11.4-.09-17.11-.27-1.22-4.71-2.48-9.41-3.73-14.12-6.66-.09-13.29-.09-19.95.06-1.19,4.77-2.38,9.53-3.58,14.3h-16.71c6.51-22.09,12.71-44.27,19.04-66.43M175.24,358.14c-2.38,8.98-4.58,18-6.39,27.1h13.11c-2.02-9.08-4.19-18.15-6.72-27.1"/><path class="cls-1" d="M199.9,345.82c5.87-.03,11.73-.03,17.6,0,4.1,9.23,7.85,18.58,12.16,27.71,3.97-9.2,7.91-18.4,11.8-27.65,5.78-.09,11.58-.12,17.39-.12-6.42,10.91-11.86,22.37-17.85,33.52-6.23,9.78-2.38,21.88-3.42,32.79-5.53,0-11.09.03-16.62.03-.3-8.95.79-18.03-.61-26.92-6.42-13.29-13.54-26.28-20.44-39.36"/><path class="cls-1" d="M271.46,345.85c7.39-.06,14.79-.09,22.21-.15,6.66,22.15,13.11,44.34,20.01,66.4-5.8.09-11.58.06-17.36-.37-1.13-4.71-2.35-9.38-3.79-13.96-6.63-.15-13.23-.15-19.83.28-1.13,4.7-2.35,9.41-3.58,14.12-5.53-.03-11.09-.06-16.62-.06,6.42-22.06,12.77-44.12,18.95-66.25M282.61,356.98c-2.38,9.32-4.37,18.73-6.85,28.02,4.52.09,9.07.21,13.6.33-2.54-9.38-4.49-18.91-6.75-28.36"/><path class="cls-3" d="M0,41.12C22.52,27.21,45.22,13.65,67.96.05c.37,105.02-.21,210.01.27,315.03-10.57,5.74-20.66,12.35-31.01,18.49-12.44,7.36-24.69,15.09-37.19,22.34C-.03,250.98.03,146.05,0,41.12"/><path class="cls-4" d="M67.96.05c100.1-.09,200.2-.03,300.3-.03,11.24-.27,22.15,9.23,22.46,20.69.55,16.35-.06,32.72.18,49.07.37,81.65.21,163.29.09,244.94-107.59.55-215.18-.24-322.76.37-.49-105.02.09-210.01-.27-315.03M139.34,70.24c-.03,58.24.12,116.51-.06,174.75,12.56.12,25.12.12,37.71,0,0-39.05.27-78.13-.21-117.18,10.36,38.93,20.84,77.83,30.68,116.88,13.75.79,27.53.21,41.28.37,10.2-37.43,19.71-75.11,29.3-112.69.09,37.55-.06,75.11.03,112.69,13.75.06,27.47-.09,41.19.15.12-58.33.27-116.69-.06-175.02-17.45.12-34.93.21-52.37-.06-12.83,46.72-24.99,93.62-37.22,140.5-11.83-46.81-23.28-93.75-35.42-140.5-18.27.31-36.55.12-54.85.12"/><path class="cls-2" d="M390.9,69.78c10.36,0,20.72,0,31.08.06.03,126.1,0,252.21.03,378.28-120.97-.28-241.91.09-362.85-.18-12.25-.18-23.31-11.46-21.97-23.92,0-30.13,0-60.29.03-90.45,10.36-6.14,20.44-12.74,31.01-18.49,107.59-.61,215.18.18,322.76-.37.12-81.65.28-163.29-.09-244.94M164.27,345.7c-6.33,22.15-12.53,44.34-19.04,66.43h16.71c1.19-4.77,2.38-9.53,3.57-14.3,6.66-.15,13.29-.15,19.95-.06,1.25,4.71,2.51,9.41,3.73,14.12,5.71.18,11.4.24,17.11.28-6.57-22.12-13.29-44.21-19.92-66.34-7.39-.03-14.76-.06-22.12-.12M199.9,345.82c6.9,13.08,14.02,26.06,20.44,39.36,1.4,8.89.31,17.97.61,26.92,5.53,0,11.09-.03,16.62-.03,1.04-10.91-2.81-23.01,3.42-32.79,5.99-11.15,11.43-22.61,17.85-33.52-5.81,0-11.61.03-17.39.12-3.88,9.26-7.82,18.45-11.8,27.65-4.31-9.14-8.07-18.49-12.16-27.71-5.87-.03-11.73-.03-17.6,0M271.46,345.85c-6.17,22.12-12.53,44.19-18.94,66.25,5.53,0,11.09.03,16.62.06,1.22-4.7,2.44-9.41,3.58-14.12,6.6-.43,13.2-.43,19.83-.28,1.44,4.58,2.66,9.26,3.79,13.96,5.77.43,11.55.46,17.36.37-6.91-22.06-13.35-44.25-20.01-66.4-7.43.06-14.82.09-22.21.15"/><path class="cls-2" d="M175.24,358.14c2.54,8.95,4.71,18.03,6.72,27.1h-13.11c1.8-9.11,4-18.12,6.39-27.1"/><path class="cls-2" d="M282.61,356.98c2.26,9.44,4.22,18.98,6.75,28.36-4.52-.12-9.08-.24-13.6-.33,2.47-9.29,4.46-18.7,6.85-28.02"/></g></svg></div>
+          <div class="tool" aria-label="Synthesia"><svg viewBox="0 0 252 168" xmlns="http://www.w3.org/2000/svg"><path d="M43.784 167.963H184.095C218.661 167.963 240.681 146.713 244.266 114.195L251.434 46.8554H203.041L196.385 108.307C195.616 116.501 190.495 121.108 182.046 121.108H48.393L43.784 167.963ZM48.393 121.108L55.0497 59.6568C55.8185 51.4625 60.9394 46.8554 69.3887 46.8554H203.041L207.652 0H67.3392C32.7733 0 10.7538 21.2526 7.16856 53.7689L0 121.108H48.393Z" fill="#3E57DA"/></svg></div>
+          <div class="tool" aria-label="Absorb Academy"><svg viewBox="0 0 44.1 46.4" xmlns="http://www.w3.org/2000/svg"><g id="Layer_1"><path fill="#e92b8c" d="M27.7,29.1v17.3h16.4V0l-16.4,29.2v-.1Z"/><path fill="#00aeef" d="M0,46.4h18l9.7-17.3V0L0,46.4Z"/><path fill="#ffd33d" d="M27.7,0v29.2L44,0h-16.4.1Z"/></g></svg></div>
+          <div class="tool tool--brand" aria-label="JavaScript"><svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg"><path fill="#f7df1e" d="M80,0h640c44.2,0,80,35.8,80,80v640c0,44.2-35.8,80-80,80H80c-44.2,0-80-35.8-80-80V80C0,35.8,35.8,0,80,0Z"/><path d="M210.3,668.5l61.2-37.1c11.8,20.9,22.6,38.7,48.3,38.7s40.3-9.7,40.3-47.2v-255.6h75.2v256.7c0,77.9-45.6,113.3-112.2,113.3s-95.1-31.1-112.8-68.7M476.2,660.5l61.2-35.4c16.1,26.3,37.1,45.6,74.1,45.6s51-15.6,51-37.1-20.4-34.9-54.8-49.9l-18.8-8.1c-54.2-23.1-90.2-52.1-90.2-113.3s43-99.3,110.1-99.3,82.2,16.7,106.9,60.1l-58.5,37.6c-12.9-23.1-26.8-32.2-48.3-32.2s-36,14-36,32.2,14,31.7,46.2,45.7l18.8,8.1c63.9,27.4,99.9,55.3,99.9,118.1s-53.2,104.7-124.6,104.7-114.9-33.3-136.9-76.8"/></svg></div>
+          <div class="tool" aria-label="Visual Studio Code"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><mask id="vscode-mask" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path fill-rule="evenodd" clip-rule="evenodd" d="M70.9119 99.3171C72.4869 99.9307 74.2828 99.8914 75.8725 99.1264L96.4608 89.2197C98.6242 88.1787 100 85.9892 100 83.5872V16.4133C100 14.0113 98.6243 11.8218 96.4609 10.7808L75.8725 0.873756C73.7862 -0.130129 71.3446 0.11576 69.5135 1.44695C69.252 1.63711 69.0028 1.84943 68.769 2.08341L29.3551 38.0415L12.1872 25.0096C10.589 23.7965 8.35363 23.8959 6.86933 25.2461L1.36303 30.2549C-0.452552 31.9064 -0.454633 34.7627 1.35853 36.417L16.2471 50.0001L1.35853 63.5832C-0.454633 65.2374 -0.452552 68.0938 1.36303 69.7453L6.86933 74.7541C8.35363 76.1043 10.589 76.2037 12.1872 74.9905L29.3551 61.9587L68.769 97.9167C69.3925 98.5406 70.1246 99.0104 70.9119 99.3171ZM75.0152 27.2989L45.1091 50.0001L75.0152 72.7012V27.2989Z" fill="white"/></mask><g mask="url(#vscode-mask)"><path d="M96.4614 10.7962L75.8569 0.875542C73.4719 -0.272773 70.6217 0.211611 68.75 2.08333L1.29858 63.5832C-0.515693 65.2373 -0.513607 68.0937 1.30308 69.7452L6.81272 74.754C8.29793 76.1042 10.5347 76.2036 12.1338 74.9905L93.3609 13.3699C96.086 11.3026 100 13.2462 100 16.6667V16.4275C100 14.0265 98.6246 11.8378 96.4614 10.7962Z" fill="#0065A9"/><path d="M96.4614 89.2038L75.8569 99.1245C73.4719 100.273 70.6217 99.7884 68.75 97.9167L1.29858 36.4169C-0.515693 34.7627 -0.513607 31.9063 1.30308 30.2548L6.81272 25.246C8.29793 23.8958 10.5347 23.7964 12.1338 25.0095L93.3609 86.6301C96.086 88.6974 100 86.7538 100 83.3334V83.5726C100 85.9735 98.6246 88.1622 96.4614 89.2038Z" fill="#007ACC"/><path d="M75.8578 99.1263C73.4721 100.274 70.6219 99.7885 68.75 97.9166C71.0564 100.223 75 98.5895 75 95.3278V4.67213C75 1.41039 71.0564 -0.223106 68.75 2.08329C70.6219 0.211402 73.4721 -0.273666 75.8578 0.873633L96.4587 10.7807C98.6234 11.8217 100 14.0112 100 16.4132V83.5871C100 85.9891 98.6234 88.1786 96.4586 89.2196L75.8578 99.1263Z" fill="#1F9CF0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity="0.25" d="M70.8511 99.3171C72.4261 99.9306 74.2221 99.8913 75.8117 99.1264L96.4 89.2197C98.5634 88.1787 99.9392 85.9892 99.9392 83.5871V16.4133C99.9392 14.0112 98.5635 11.8217 96.4001 10.7807L75.8117 0.873695C73.7255 -0.13019 71.2838 0.115699 69.4527 1.44688C69.1912 1.63705 68.942 1.84937 68.7082 2.08335L29.2943 38.0414L12.1264 25.0096C10.5283 23.7964 8.29285 23.8959 6.80855 25.246L1.30225 30.2548C-0.513334 31.9064 -0.515415 34.7627 1.29775 36.4169L16.1863 50L1.29775 63.5832C-0.515415 65.2374 -0.513334 68.0937 1.30225 69.7452L6.80855 74.754C8.29285 76.1042 10.5283 76.2036 12.1264 74.9905L29.2943 61.9586L68.7082 97.9167C69.3317 98.5405 70.0638 99.0104 70.8511 99.3171ZM74.9544 27.2989L45.0483 50L74.9544 72.7012V27.2989Z" fill="#ffffff"/></g></svg></div>
+        </div>
+      </div>
+
+      <div class="menu-box contact-box">
+        <p class="menu-title">Contacto</p>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-label">Correo</span>
+            <a class="contact-value" href="mailto:santiagozm115@gmail.com">santiagozm115@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Teléfono</span>
+            <a class="contact-value" href="https://wa.me/573192803131" target="_blank" rel="noopener noreferrer">+57 319 280 3131</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Portafolio</span>
+            <span class="contact-value">portafolio.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <button type="button" class="toggle-btn" aria-expanded="true" aria-label="Ocultar barra lateral">
+      <span class="icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg>
+      </span>
+    </button>
+
+    <main class="content">
+      <section class="section" data-section-title="Proyectos Destacados">
+        <div class="section-title">Proyectos Destacados</div>
+        <div class="carousel" data-carousel>
+          <div class="carousel-row">
+            <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Video anterior">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg>
+            </button>
+            <div class="carousel-viewport">
+              <div class="carousel-track" data-track="a"></div>
+            </div>
+            <button type="button" class="carousel-btn carousel-btn--next" aria-label="Video siguiente">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+            </button>
+          </div>
+          <div class="carousel-dots"></div>
+        </div>
+      </section>
+
+      <section class="section" data-section-title="Reels &amp; Showreels">
+        <div class="section-title">Reels &amp; Showreels</div>
+        <div class="carousel" data-carousel>
+          <div class="carousel-row">
+            <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Video anterior">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg>
+            </button>
+            <div class="carousel-viewport">
+              <div class="carousel-track" data-track="b"></div>
+            </div>
+            <button type="button" class="carousel-btn carousel-btn--next" aria-label="Video siguiente">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+            </button>
+          </div>
+          <div class="carousel-dots"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="project-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-video"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <span class="video-tag modal-tag"></span>
+      <p class="modal-desc"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>';
+      var CLOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>';
+      var CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      var EXPAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+
+      var FEATURED_PROJECTS = [
+        { title: 'Proyecto destacado 1', tag: '', videoId: 'H_GuqxeSJks', desc: '' },
+        { title: 'Proyecto destacado 2', tag: '', videoId: 'Drq0zUH2hTs', vertical: true, desc: '' },
+        { title: 'Proyecto destacado 3', tag: '', videoId: 'o1rW9mnjdP4', desc: '' }
+      ];
+
+      var REEL_PROJECTS = [
+        { title: 'Cinematic Aerial Reel', tag: 'After Effects', duration: '10:24', desc: 'Producción de tomas aéreas cinematográficas: planificación de vuelo, estabilización y corrección de color para un acabado cinematográfico.' },
+        { title: 'Character Animation Reel', tag: 'Cinema 4D', duration: '08:47', desc: 'Animación de personajes 3D desde el rigging hasta el render final, con foco en expresividad y fluidez de movimiento.' },
+        { title: 'Interactive UI Showcase', tag: 'Figma', duration: '05:12', desc: 'Prototipo interactivo de interfaz de usuario, mostrando microinteracciones, transiciones y flujo de navegación.' },
+        { title: 'Motion Graphics Showcase', tag: 'Illustrator', duration: '06:35', desc: 'Piezas de motion graphics para marca, combinando tipografía animada e ilustración vectorial dinámica.' },
+        { title: 'Brand Identity Reel', tag: 'Premiere Pro', duration: '04:58', desc: 'Reel de identidad de marca: edición, sonorización y ritmo visual alineados con la personalidad del cliente.' }
+      ];
+
+      var TRACK_DATA = [FEATURED_PROJECTS, REEL_PROJECTS];
+
+      function buildTrack(track, index) {
+        (TRACK_DATA[index] || REEL_PROJECTS).forEach(function (p) {
+          var card = document.createElement('div');
+          card.className = 'video-card';
+          card.dataset.title = p.title;
+          card.dataset.desc = p.desc || '';
+          card.dataset.tag = p.tag || '';
+          if (p.videoId) {
+            card.dataset.video = p.videoId;
+            if (p.vertical) card.dataset.vertical = '1';
+          }
+          var thumbImg = p.videoId
+            ? '<img class="video-thumb-img" loading="lazy" alt="" src="https://i.ytimg.com/vi/' + p.videoId + '/hqdefault.jpg">'
+            : '';
+          var durationHtml = p.duration
+            ? '<span class="thumb-duration">' + CLOCK_ICON + p.duration + '</span>'
+            : '';
+          var tagHtml = p.tag ? '<span class="video-tag">' + p.tag + '</span>' : '';
+          card.innerHTML =
+            '<div class="video-thumb' + (p.videoId ? ' is-playable' : '') + '">' +
+              thumbImg +
+              '<div class="play-btn">' + PLAY_ICON + '</div>' +
+              durationHtml +
+              '<button type="button" class="expand-btn" aria-label="Expandir proyecto">' + EXPAND_ICON + '</button>' +
+            '</div>' +
+            '<div class="video-body">' +
+              '<div class="video-title-row">' +
+                '<h3 class="video-title">' + p.title + '</h3>' +
+                '<span class="verified-badge" aria-hidden="true">' + CHECK_ICON + '</span>' +
+              '</div>' +
+              '<p class="video-sub">Ingeniero en Multimedia — proyecto de muestra</p>' +
+              tagHtml +
+            '</div>';
+          track.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.carousel-track').forEach(function (track, i) { buildTrack(track, i); });
+
+      var page = document.querySelector('.page');
+      var toggleBtn = document.querySelector('.toggle-btn');
+      if (page && toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var isCollapsed = page.classList.toggle('collapsed');
+          toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+          toggleBtn.setAttribute('aria-label', isCollapsed ? 'Mostrar barra lateral' : 'Ocultar barra lateral');
+        });
+      }
+
+      var TABLET_QUERY = '(min-width: 768px)';
+      var DESKTOP_QUERY = '(min-width: 1200px)';
+      var AUTO_ADVANCE_MS = 7000;
+      var TRACK_GAP = 20;
+      var SWIPE_THRESHOLD = 40;
+
+      function initCarousel(root) {
+        var track = root.querySelector('.carousel-track');
+        var slides = Array.prototype.slice.call(track.children);
+        var prevBtn = root.querySelector('.carousel-btn--prev');
+        var nextBtn = root.querySelector('.carousel-btn--next');
+        var dotsWrap = root.querySelector('.carousel-dots');
+        var viewport = root.querySelector('.carousel-viewport');
+        var total = slides.length;
+        var index = 0;
+        var timer = null;
+        var touchStartX = null;
+
+        function itemsPerView() {
+          if (window.matchMedia(DESKTOP_QUERY).matches) return 3;
+          if (window.matchMedia(TABLET_QUERY).matches) return 2;
+          return 1;
+        }
+
+        function maxIndex() {
+          return Math.max(0, total - itemsPerView());
+        }
+
+        function buildDots() {
+          dotsWrap.innerHTML = '';
+          var count = maxIndex() + 1;
+          for (var i = 0; i < count; i++) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot' + (i === index ? ' is-active' : '');
+            dot.setAttribute('aria-label', 'Ir a la posición ' + (i + 1));
+            dot.addEventListener('click', (function (pos) {
+              return function () { goTo(pos); restartTimer(); };
+            })(i));
+            dotsWrap.appendChild(dot);
+          }
+        }
+
+        function render() {
+          var step = slides[0].getBoundingClientRect().width + TRACK_GAP;
+          track.style.transform = 'translateX(-' + (index * step) + 'px)';
+          var dots = dotsWrap.querySelectorAll('.dot');
+          dots.forEach(function (dot, i) {
+            dot.classList.toggle('is-active', i === index);
+          });
+        }
+
+        function goTo(i) {
+          index = Math.min(Math.max(i, 0), maxIndex());
+          render();
+        }
+
+        function next() {
+          var mi = maxIndex();
+          index = index >= mi ? 0 : index + 1;
+          render();
+        }
+
+        function prev() {
+          var mi = maxIndex();
+          index = index <= 0 ? mi : index - 1;
+          render();
+        }
+
+        function restartTimer() {
+          if (timer) clearInterval(timer);
+          timer = setInterval(next, AUTO_ADVANCE_MS);
+        }
+
+        prevBtn.addEventListener('click', function () { prev(); restartTimer(); });
+        nextBtn.addEventListener('click', function () { next(); restartTimer(); });
+
+        viewport.addEventListener('touchstart', function (e) {
+          touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', function (e) {
+          if (touchStartX === null) return;
+          var delta = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(delta) > SWIPE_THRESHOLD) {
+            if (delta < 0) next(); else prev();
+            restartTimer();
+          }
+          touchStartX = null;
+        });
+
+        window.addEventListener('resize', function () {
+          index = Math.min(index, maxIndex());
+          buildDots();
+          render();
+        });
+
+        buildDots();
+        render();
+        restartTimer();
+      }
+
+      document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
+      var modal = document.getElementById('project-modal');
+      var modalTitle = modal.querySelector('.modal-title');
+      var modalTag = modal.querySelector('.modal-tag');
+      var modalDesc = modal.querySelector('.modal-desc');
+      var modalClose = modal.querySelector('.modal-close');
+      var modalVideo = modal.querySelector('.modal-video');
+      var lastFocusedEl = null;
+
+      function loadVideo(card) {
+        var id = card.dataset.video;
+        modalVideo.innerHTML = '';
+        modalVideo.classList.toggle('modal-video--vertical', card.dataset.vertical === '1');
+        if (!id) return;
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + id +
+          '?autoplay=1&loop=1&playlist=' + id + '&rel=0&playsinline=1';
+        iframe.title = card.dataset.title || 'Video';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        modalVideo.appendChild(iframe);
+      }
+
+      function openModal(card) {
+        modalTitle.textContent = card.dataset.title || '';
+        modalTag.textContent = card.dataset.tag || '';
+        modalDesc.textContent = card.dataset.desc || '';
+        loadVideo(card);
+        lastFocusedEl = document.activeElement;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        modalVideo.innerHTML = '';
+        if (lastFocusedEl) lastFocusedEl.focus();
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.expand-btn');
+        if (btn) {
+          var card = btn.closest('.video-card');
+          if (card) openModal(card);
+          return;
+        }
+        var thumb = e.target.closest('.video-thumb.is-playable');
+        if (thumb) {
+          var playCard = thumb.closest('.video-card');
+          if (playCard) openModal(playCard);
+        }
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
